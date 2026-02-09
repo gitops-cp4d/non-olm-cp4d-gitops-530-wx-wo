@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/Howard-Luo/non-olm-cp4d-gitops-530.git
     targetRevision: main
-    path: 9-post-installation
+    path: base/9-post-installation
     kustomize: {}
   project: default
   syncPolicy:
