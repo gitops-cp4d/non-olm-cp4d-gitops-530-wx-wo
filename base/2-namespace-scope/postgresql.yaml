@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: postgresql-gitops
+  namespace: openshift-gitops
+  labels:
+    scope: namespace
+    product: software-hub
+spec:
+  destination:
+    name: ''
+    namespace: default
+    server: https://kubernetes.default.svc
+  source:
+    path: ''
+    repoURL: https://howard-luo.github.io/non-olm-cp4d-gitops-530/repos
+    targetRevision: 5.30.0+20251203.094351.155
+    chart: postgresql
+    helm:
+      valuesObject:
+        global:
+          licenseAccept: true
+          operatorNamespace: gitops-operator
+          instanceNamespace: gitops-instance
+          blockStorageClass: ocs-external-storagecluster-ceph-rbd
+          fileStorageClass: ocs-external-storagecluster-cephfs
+          # imagePullPrefix: icr.io
+          imagePullSecret: ibm-entitlement-key
+          installConfigImageDigest: sha256:9ac23ce4fcbd57be90855cfffb2e437ab9f88e4ef3fac33f049fcb08ca970885
+          installConfigImageName: cp/cpd/olm-utils-premium-v4
+          installConfigImagePullPrefix: cp.icr.io
+        postgresql:
+          entitledImagePullPrefix: cp.icr.io
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

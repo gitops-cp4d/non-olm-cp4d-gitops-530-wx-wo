@@ -1,0 +1,430 @@
+apiVersion: wo.watsonx.ibm.com/v1
+kind: WatsonxOrchestrate
+metadata:
+  name: wo
+  generation: 1
+  namespace: gitops-instance
+spec:
+  license:
+    accept: true
+  appconnect:
+    config:
+      name: wo-appconnect
+  blockStorageClass: ocs-external-storagecluster-ceph-rbd
+  version: 7.0.0
+  fileStorageClass: ocs-external-storagecluster-cephfs
+  tls:
+    caSecret:
+      key: ca.crt
+      secretName: zen-ca-cert-secret
+    issuerRef:
+      group: cert-manager.io
+      kind: Issuer
+      name: zen-tls-issuer
+  image:
+    registryPullSecret: ibm-entitlement-key
+  wxolite:
+    enable_ifm: false
+    enabled: true
+  watsonAssistants:
+    abInstance:
+      config:
+        name: wo-wa-assistantbuilder
+    internalDeploy: false
+status:
+  watsonxOrchestrateStatus: InProgress
+  quiesceStatus:
+    status: NOT_QUIESCED
+  versionStatus:
+    status: 5.3.0
+  progress: 86%
+  componentStatus:
+    components:
+      - deployed: true
+        deployedResources:
+          - 'pvc(PersistentVolumeClaim):wo-watson-orchestrate-backup-s3/gitops-instance'
+          - 'config(ConfigMap):wo-watson-orchestrate-backup-aux-checkpoint/gitops-instance'
+        managedResources:
+          - 'pvc(PersistentVolumeClaim):wo-watson-orchestrate-backup-s3/gitops-instance'
+          - 'config(ConfigMap):wo-watson-orchestrate-backup-aux-checkpoint/gitops-instance'
+        name: backup
+        resourceCount:
+          started: 2
+          total: 2
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'pvc(PersistentVolumeClaim):wo-watson-orchestrate-backup-offline-s3/gitops-instance'
+          - 'config(ConfigMap):wo-watson-orchestrate-backup-offline-br-cm/gitops-instance'
+        managedResources:
+          - 'pvc(PersistentVolumeClaim):wo-watson-orchestrate-backup-offline-s3/gitops-instance'
+          - 'config(ConfigMap):wo-watson-orchestrate-backup-offline-br-cm/gitops-instance'
+        name: backup-offline
+        resourceCount:
+          started: 2
+          total: 2
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'role(Role):wo-watson-orchestrate-backup-restore/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-backup-restore/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-backup-restore/gitops-instance'
+        managedResources:
+          - 'role(Role):wo-watson-orchestrate-backup-restore/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-backup-restore/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-backup-restore/gitops-instance'
+        name: backup-restore
+        resourceCount:
+          started: 3
+          total: 3
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-watson-orchestrate-conv-secret/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-watson-orchestrate-conv-secret/gitops-instance'
+        name: conv-secret
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-watson-orchestrate-iam-secret/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-watson-orchestrate-iam-secret/gitops-instance'
+        name: iam-secret
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources: []
+        managedResources: []
+        name: internal-tls
+        resourceCount:
+          started: 0
+          total: 0
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-watson-orchestrate-kafka-secret/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-watson-orchestrate-kafka-secret/gitops-instance'
+        name: kafka-secret
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'kafka-cluster(Kafka):wo-watson-orchestrate-kafkaibm/gitops-instance'
+          - 'kafka-user-secret(Secret):wo-watson-orchestrate-kafkaibm-user-auth/gitops-instance'
+          - 'kafka-user(KafkaUser):wo-watson-orchestrate-kafkaibm-user/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-kafkaibm/gitops-instance'
+          - 'topic-catalog.artifact.update(KafkaTopic):wo-watson-orchestrate-kafkaibm-catalog.artifact.update/gitops-instance'
+          - 'topic-importer.pack.status.updates(KafkaTopic):wo-watson-orchestrate-kafkaibm-importer.pack.status.updates/gitops-instance'
+          - 'topic-importer.pack.updates(KafkaTopic):wo-watson-orchestrate-kafkaibm-importer.pack.updates/gitops-instance'
+          - 'topic-manage-insights-wo-ingress(KafkaTopic):wo-watson-orchestrate-kafkaibm-manage-insights-wo-ingress/gitops-instance'
+          - 'topic-manage-insights-wo-notifications(KafkaTopic):wo-watson-orchestrate-kafkaibm-manage-insights-wo-notifications/gitops-instance'
+          - 'topic-tenant.request(KafkaTopic):wo-watson-orchestrate-kafkaibm-tenant.request/gitops-instance'
+          - 'topic-tenant.response(KafkaTopic):wo-watson-orchestrate-kafkaibm-tenant.response/gitops-instance'
+          - 'topic-users-and-teams(KafkaTopic):wo-watson-orchestrate-kafkaibm-users-and-teams/gitops-instance'
+        managedResources:
+          - 'kafka-cluster(Kafka):wo-watson-orchestrate-kafkaibm/gitops-instance'
+          - 'kafka-user-secret(Secret):wo-watson-orchestrate-kafkaibm-user-auth/gitops-instance'
+          - 'kafka-user(KafkaUser):wo-watson-orchestrate-kafkaibm-user/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-kafkaibm/gitops-instance'
+          - 'topic-catalog.artifact.update(KafkaTopic):wo-watson-orchestrate-kafkaibm-catalog.artifact.update/gitops-instance'
+          - 'topic-importer.pack.status.updates(KafkaTopic):wo-watson-orchestrate-kafkaibm-importer.pack.status.updates/gitops-instance'
+          - 'topic-importer.pack.updates(KafkaTopic):wo-watson-orchestrate-kafkaibm-importer.pack.updates/gitops-instance'
+          - 'topic-manage-insights-wo-ingress(KafkaTopic):wo-watson-orchestrate-kafkaibm-manage-insights-wo-ingress/gitops-instance'
+          - 'topic-manage-insights-wo-notifications(KafkaTopic):wo-watson-orchestrate-kafkaibm-manage-insights-wo-notifications/gitops-instance'
+          - 'topic-tenant.request(KafkaTopic):wo-watson-orchestrate-kafkaibm-tenant.request/gitops-instance'
+          - 'topic-tenant.response(KafkaTopic):wo-watson-orchestrate-kafkaibm-tenant.response/gitops-instance'
+          - 'topic-users-and-teams(KafkaTopic):wo-watson-orchestrate-kafkaibm-users-and-teams/gitops-instance'
+        name: kafkaibm
+        resourceCount:
+          started: 12
+          total: 12
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 's3-bucket(ObjectBucketClaim):wo-milvus-storage-bucket/gitops-instance'
+        managedResources:
+          - 's3-bucket(ObjectBucketClaim):wo-milvus-storage-bucket/gitops-instance'
+        name: milvus
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'custom-resource(WxdEngine):wo-milvus/gitops-instance'
+        managedResources:
+          - 'custom-resource(WxdEngine):wo-milvus/gitops-instance'
+        name: milvus
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-milvus-bucket/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-milvus-bucket/gitops-instance'
+        name: milvus
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-watson-orchestrate-milvus-secret/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-watson-orchestrate-milvus-secret/gitops-instance'
+        name: milvus-secret
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'allow-control-plane(NetworkPolicy):wo-watson-orchestrate-network-policy-cp-egress/gitops-instance'
+          - 'allow-external(NetworkPolicy):wo-watson-orchestrate-network-policy-allow-external/gitops-instance'
+          - 'cluster-egress(NetworkPolicy):wo-watson-orchestrate-network-policy-cluster-egress/gitops-instance'
+          - 'common-ingress(NetworkPolicy):wo-watson-orchestrate-network-policy-common-ingress/gitops-instance'
+          - 'default-deny(NetworkPolicy):wo-watson-orchestrate-network-policy-default-deny/gitops-instance'
+        managedResources:
+          - 'allow-control-plane(NetworkPolicy):wo-watson-orchestrate-network-policy-cp-egress/gitops-instance'
+          - 'allow-external(NetworkPolicy):wo-watson-orchestrate-network-policy-allow-external/gitops-instance'
+          - 'cluster-egress(NetworkPolicy):wo-watson-orchestrate-network-policy-cluster-egress/gitops-instance'
+          - 'common-ingress(NetworkPolicy):wo-watson-orchestrate-network-policy-common-ingress/gitops-instance'
+          - 'default-deny(NetworkPolicy):wo-watson-orchestrate-network-policy-default-deny/gitops-instance'
+        name: network-policy
+        resourceCount:
+          started: 5
+          total: 5
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'role(Role):wo-watson-orchestrate-no-perm/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-no-perm/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-no-perm/gitops-instance'
+        managedResources:
+          - 'role(Role):wo-watson-orchestrate-no-perm/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-no-perm/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-no-perm/gitops-instance'
+        name: no-perm
+        resourceCount:
+          started: 3
+          total: 3
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'job(Job):wo-watson-orchestrate-pg-init/gitops-instance'
+        managedResources:
+          - 'job(Job):wo-watson-orchestrate-pg-init/gitops-instance'
+        name: pg-init
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'job(Job):wo-watson-orchestrate-pg-init-onprem/gitops-instance'
+        managedResources:
+          - 'job(Job):wo-watson-orchestrate-pg-init-onprem/gitops-instance'
+        name: pg-init-onprem
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'ads-user-secret(Secret):wo-ads-pg-user-secret/gitops-instance'
+          - 'job(Job):wo-watson-orchestrate-pg-init-users/gitops-instance'
+        managedResources:
+          - 'ads-user-secret(Secret):wo-ads-pg-user-secret/gitops-instance'
+          - 'job(Job):wo-watson-orchestrate-pg-init-users/gitops-instance'
+        name: pg-init-users
+        resourceCount:
+          started: 2
+          total: 2
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'config-map(ConfigMap):wo-watson-orchestrate-pg-secret/gitops-instance'
+          - 'secret(Secret):wo-watson-orchestrate-pg-secret/gitops-instance'
+        managedResources:
+          - 'config-map(ConfigMap):wo-watson-orchestrate-pg-secret/gitops-instance'
+          - 'secret(Secret):wo-watson-orchestrate-pg-secret/gitops-instance'
+        name: pg-secret
+        resourceCount:
+          started: 2
+          total: 2
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'su-secret(Secret):wo-watson-orchestrate-postgresedb-su-secret/gitops-instance'
+          - 'edb(Cluster):wo-watson-orchestrate-postgresedb/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-postgresedb/gitops-instance'
+        managedResources:
+          - 'su-secret(Secret):wo-watson-orchestrate-postgresedb-su-secret/gitops-instance'
+          - 'edb(Cluster):wo-watson-orchestrate-postgresedb/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-postgresedb/gitops-instance'
+        name: postgresedb
+        resourceCount:
+          started: 3
+          total: 3
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'secret(Secret):wo-watson-orchestrate-redis-secret/gitops-instance'
+        managedResources:
+          - 'secret(Secret):wo-watson-orchestrate-redis-secret/gitops-instance'
+        name: redis-secret
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'credential_secret(Secret):wo-watson-orchestrate-rediscp-cred/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-rediscp/gitops-instance'
+          - 'rediscp(Rediscp):wo-watson-orchestrate-rediscp/gitops-instance'
+        managedResources:
+          - 'credential_secret(Secret):wo-watson-orchestrate-rediscp-cred/gitops-instance'
+          - 'netpol(NetworkPolicy):wo-watson-orchestrate-rediscp/gitops-instance'
+          - 'rediscp(Rediscp):wo-watson-orchestrate-rediscp/gitops-instance'
+        name: rediscp
+        resourceCount:
+          started: 3
+          total: 3
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'role(Role):wo-watson-orchestrate-skill/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-skill/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-skill/gitops-instance'
+        managedResources:
+          - 'role(Role):wo-watson-orchestrate-skill/gitops-instance'
+          - 'sa(ServiceAccount):wo-watson-orchestrate-skill/gitops-instance'
+          - 'role_binding(RoleBinding):wo-watson-orchestrate-skill/gitops-instance'
+        name: skill
+        resourceCount:
+          started: 3
+          total: 3
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'api-secret(Secret):wo-api-catalog-wo-openapi-provider/gitops-instance'
+          - 'secret(Secret):wo-watson-orchestrate-teams-secret/gitops-instance'
+        managedResources:
+          - 'api-secret(Secret):wo-api-catalog-wo-openapi-provider/gitops-instance'
+          - 'secret(Secret):wo-watson-orchestrate-teams-secret/gitops-instance'
+        name: teams-secret
+        resourceCount:
+          started: 2
+          total: 2
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'certificate(Certificate):wo-watson-orchestrate-tls-cert/gitops-instance'
+        managedResources:
+          - 'certificate(Certificate):wo-watson-orchestrate-tls-cert/gitops-instance'
+        name: tls-cert
+        resourceCount:
+          started: 1
+          total: 1
+        verified: true
+      - deployed: true
+        deployedResources: []
+        managedResources: []
+        name: zen-token
+        resourceCount:
+          started: 0
+          total: 0
+        verified: true
+      - deployed: true
+        deployedResources:
+          - 'chartcr(WoComponentServices):wo-components-services/gitops-instance'
+        managedResources:
+          - 'chartcr(WoComponentServices):wo-components-services/gitops-instance'
+        name: components-services
+        resourceCount:
+          started: 1
+          total: 1
+        verified: false
+    deployedComponents:
+      started: 26
+      total: 29
+    unverifiedComponents:
+      - components-services
+      - skill-creation-job
+      - skill-initial-job
+      - zen-service
+    verifiedComponents:
+      started: 25
+      total: 29
+  ageStatus:
+    status: ''
+  conditions:
+    - lastTransitionTime: '2026-02-02T12:05:40Z'
+      message: Deployment InProgress
+      reason: Ready
+      status: 'False'
+      type: Ready
+  progressMessage: 'The current operation is in progress; unverified components: components-services, skill-creation-job, skill-initial-job, zen-service'
+  versions:
+    available:
+      channels:
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: ''
+        - name: v6.0
+        - name: v6.1
+        - name: v6.2
+        - name: v2.0
+        - name: v2.2
+        - name: v2.3
+        - name: v5.1
+        - name: v5.2
+        - name: v5.4
+        - name: v7.0
+        - name: v1.0
+        - name: v1.1
+        - name: v2.1
+        - name: v5.3
+      versions:
+        - name: 6.0.0
+        - name: 6.1.0
+        - name: 6.2.0
+        - name: 2.0.0
+        - name: 2.2.0
+        - name: 2.3.0
+        - name: 5.1.0
+        - name: 5.2.0
+        - name: 5.4.0
+        - name: 7.0.0
+        - name: 1.0.0
+        - name: 1.1.0
+        - name: 2.1.0
+        - name: 5.3.0
+    reconciled: ''
+  endpoints:
+    - name: Feature Documentation
+      scope: External
+      type: Documentation
+      uri: 'https://www.ibm.com/docs/en/watson-orchestrate'
